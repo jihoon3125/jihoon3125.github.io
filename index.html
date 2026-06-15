@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jihoon Yun — Personal Page</title>
+  <meta name="description" content="Jihoon Yun — Seoul National University. Robotics control, bio-inspired and origami-inspired mechanisms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --border: #e6e6e8;
+      --text: #1a1a1a;
+      --muted: #6b6b72;
+      --accent: #2563eb;
+      --accent-weak: #eaf0fe;
+      --radius: 10px;
+      --maxw: 880px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-toggle {
+      display: none; background: none; border: 0; cursor: pointer;
+      font-size: 22px; color: var(--text); padding: 4px 8px;
+    }
+
+    /* ---------- Layout ---------- */
+    main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    section:first-of-type { border-top: 0; }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px;
+      font-weight: 600; color: var(--accent); margin: 0 0 14px;
+    }
+    section h2 { font-size: 26px; margin: 0 0 24px; }
+
+    /* ---------- Hero ---------- */
+    .hero { display: flex; gap: 40px; align-items: center; padding-top: 72px; }
+    .hero-text { flex: 1; min-width: 0; }
+    .hero-text h1 { font-size: 42px; margin: 6px 0 10px; }
+    .hero-sub { color: var(--muted); font-size: 16px; margin: 0 0 8px; font-weight: 500; }
+    .hero-text p.lead { font-size: 17px; color: #33333a; margin: 16px 0 26px; }
+    .hero-photo img {
+      width: 188px; height: 188px; object-fit: cover; border-radius: 50%;
+      border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 18px; border-radius: var(--radius); font-size: 14px; font-weight: 500;
+      border: 1px solid var(--accent); cursor: pointer; transition: all .15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1d4fd0; text-decoration: none; }
+    .btn-ghost { background: #fff; color: var(--accent); }
+    .btn-ghost:hover { background: var(--accent-weak); text-decoration: none; }
+
+    /* ---------- Cards / lists ---------- */
+    .card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; background: #fff; margin-bottom: 16px;
+    }
+    .card h3 { font-size: 17px; margin: 0 0 4px; }
+    .card .meta { color: var(--muted); font-size: 13px; margin: 0 0 10px; font-weight: 500; }
+    .card p { margin: 0; color: #36363c; }
+
+    .cv-block { margin-bottom: 26px; }
+    .cv-block h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+    .cv-item { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; flex-wrap: wrap; }
+    .cv-item .where { font-weight: 500; }
+    .cv-item .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .cv-item .what { color: var(--muted); font-size: 14px; width: 100%; margin-top: 2px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    }
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    ul.clean li:last-child { border-bottom: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact-list { list-style: none; padding: 0; margin: 0; }
+    .contact-list li { padding: 8px 0; }
+    .contact-list .k { display: inline-block; width: 90px; color: var(--muted); font-size: 14px; }
+
+    .ai-usage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+    .ai-usage code, .prompt {
+      display: block; background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; color: #2a2a30; white-space: pre-wrap; margin-top: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 24px; text-align: center;
+      color: var(--muted); font-size: 13px; max-width: var(--maxw); margin: 0 auto;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: #fff;
+        border-bottom: 1px solid var(--border); display: none; padding: 8px 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 24px; width: 100%; font-size: 15px; }
+      .hero { flex-direction: column-reverse; text-align: center; gap: 24px; }
+      .hero-text h1 { font-size: 34px; }
+      .btn-row { justify-content: center; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .cv-item .when { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <span class="brand">Jihoon Yun</span>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+      <div class="nav-links" id="navlinks">
+        <a href="#about">About</a>
+        <a href="#cv">CV</a>
+        <a href="#projects">Projects</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+        <a href="#ai-usage">AI Usage</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="hero-sub">Seoul National University</p>
+        <h1>Jihoon Yun</h1>
+        <p class="hero-sub">B.S. in Mechanical Eng. · Electrical &amp; Computer Eng. · Computer Science &amp; Eng.</p>
+        <p class="lead">Undergraduate researcher interested in robotics control and bio-inspired &amp; origami-inspired mechanisms. I enjoy turning physical intuition into systems that actually move.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="assets/cv.pdf" target="_blank" rel="noopener">View CV</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/profile.jpg" alt="Portrait of Jihoon Yun" />
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <p class="eyebrow">About</p>
+      <h2>About Me</h2>
+      <p>
+        I'm Jihoon Yun, an undergraduate at Seoul National University pursuing a triple major in
+        Mechanical Engineering, Electrical &amp; Computer Engineering, and Computer Science &amp; Engineering.
+        My research sits at the intersection of mechanism design and control — I'm drawn to
+        <strong>robotics control</strong>, <strong>bio-inspired mechanisms</strong>, and
+        <strong>origami-inspired structures</strong>. I currently work as an undergraduate researcher
+        in the Robotics Laboratory, designing a throwing robot system, and I like building things that
+        bridge clean theory with hardware that works in the real world.
+      </p>
+    </section>
+
+    <!-- ===================== CV / RESUME ===================== -->
+    <section id="cv">
+      <p class="eyebrow">Resume</p>
+      <h2>CV</h2>
+
+      <div class="cv-block">
+        <h3>Education</h3>
+        <div class="cv-item">
+          <span class="where">Seoul National University — B.S. Mechanical Eng. / Electrical &amp; Computer Eng. / Computer Science &amp; Eng.</span>
+          <span class="when">Feb 2021 – Present</span>
+          <span class="what">GPA 4.06 / 4.3 · Major GPA 4.3 / 4.3</span>
+        </div>
+        <div class="cv-item">
+          <span class="where">Daegu Science High School</span>
+          <span class="when">Mar 2018 – Feb 2021</span>
+          <span class="what">Admitted through the Excellence Admission program for outstanding students</span>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h3>Skills</h3>
+        <div class="chips">
+          <span class="chip">C</span>
+          <span class="chip">Python</span>
+          <span class="chip">Matlab</span>
+          <span class="chip">Mathematica</span>
+          <span class="chip">Fusion 360</span>
+          <span class="chip">COMSOL Multiphysics</span>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h3>Experience</h3>
+        <div class="cv-item">
+          <span class="where">Undergraduate Researcher — Robotics Laboratory (Advisor: Prof. Frank Chongwoo Park)</span>
+          <span class="when">Jan 2025 – Present</span>
+          <span class="what">Designing a throwing robot system.</span>
+        </div>
+        <div class="cv-item">
+          <span class="where">Undergraduate Researcher — Biorobotics Laboratory (Advisor: Prof. Kyu-Jin Cho)</span>
+          <span class="when">Nov 2021 – Mar 2022</span>
+          <span class="what">Designed, fabricated, and analyzed a large-scale deployable structure with high load-bearing capability.</span>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h3>Awards &amp; Scholarships</h3>
+        <ul class="clean">
+          <li>Presidential Science Scholarship — Korea Student Aid Foundation, 2021</li>
+          <li>Freshman Academic Excellence Scholarship — Seoul National University, 2021</li>
+        </ul>
+      </div>
+
+      <a class="btn btn-ghost" href="assets/cv.pdf" target="_blank" rel="noopener">⬇ Download full CV (PDF)</a>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects">
+      <p class="eyebrow">Work</p>
+      <h2>Projects &amp; Activities</h2>
+
+      <div class="card">
+        <h3>Throwing Robot System</h3>
+        <p class="meta">Robotics Laboratory, SNU · 2025 – Present</p>
+        <p>Designing a robot system for dynamic throwing tasks — combining trajectory planning and control to release objects accurately. Advised by Prof. Frank Chongwoo Park.</p>
+      </div>
+
+      <div class="card">
+        <h3>Large-scale Deployable Structure</h3>
+        <p class="meta">Biorobotics Laboratory, SNU · 2021 – 2022</p>
+        <p>Designed, fabricated, and analyzed an origami-inspired deployable structure with high load-bearing capability, exploring how folding geometry can carry mechanical loads. Advised by Prof. Kyu-Jin Cho.</p>
+      </div>
+
+      <div class="card">
+        <h3>Science Research Competitions</h3>
+        <p class="meta">Daegu Science High School · 2018 – 2021</p>
+        <p>Hanwha Science Challenge (Möbius Kaleidocycle hydroelectric turbine; rotating hurricane ball modeling), Korean Young Physicists' Tournament, and the Korea National Science Exhibition — independent physics modeling and fluid-dynamics research.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COURSES ===================== -->
+    <section id="courses">
+      <p class="eyebrow">Plan</p>
+      <h2>Courses I Plan to Take</h2>
+      <!-- TODO(Jihoon): replace with your actual planned courses -->
+      <div class="grid-2">
+        <ul class="clean">
+          <li>Operating Systems</li>
+          <li>Computer Architecture</li>
+          <li>Machine Learning</li>
+          <li>Reinforcement Learning</li>
+        </ul>
+        <ul class="clean">
+          <li>Robot Mechanics &amp; Control</li>
+          <li>Optimization</li>
+          <li>Introduction to Deep Learning</li>
+          <li>Dynamic Systems &amp; Control</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Get in Touch</h2>
+      <ul class="contact-list">
+        <li><span class="k">Email</span> <a href="mailto:hubo3125@snu.ac.kr">hubo3125@snu.ac.kr</a></li>
+        <li><span class="k">GitHub</span> <a href="https://github.com/jihoon3125" target="_blank" rel="noopener">github.com/jihoon3125</a></li>
+        <li><span class="k">Affiliation</span> Seoul National University</li>
+      </ul>
+    </section>
+
+    <!-- ===================== AI USAGE ===================== -->
+    <section id="ai-usage">
+      <p class="eyebrow">Transparency</p>
+      <h2>AI Usage</h2>
+      <div class="ai-usage">
+        <p>This site was scaffolded and styled with an AI coding agent, then reviewed and edited by me.</p>
+        <p style="margin-top:14px;"><strong>Tool:</strong> Claude Code</p>
+        <p style="margin-top:6px;"><strong>Prompt:</strong></p>
+        <span class="prompt">Build a static personal website in the repo root. Use assets/profile.jpg as the profile image and link assets/cv.pdf from the CV section. Follow the minimal light theme in DESIGN.md. Include navigation linking to About, CV, Projects, Courses, Contact, and AI Usage. Keep it simple, responsive, accessible, and compatible with GitHub Pages — no backend or paid APIs.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Jihoon Yun · Built with an AI coding agent and hosted on GitHub Pages.
+  </footer>
+</body>
+</html>
